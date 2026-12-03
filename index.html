@@ -42,12 +42,12 @@ color:#fff;font-weight:700;font-size:4.4cqw;white-space:nowrap;box-shadow:0 0 4c
 const likes={},gifts={},esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const av=(n,u)=>u?`<img class="av" src="${esc(u)}" alt="">`:`<div class="av">${esc(n[0]||'?').toUpperCase()}</div>`;
 const pics={};
-function top(map,n=5){return Object.entries(map).sort((a,b)=>b[1]-a[1]).slice(0,n)}
+function topN(map,n=5){return Object.entries(map).sort((a,b)=>b[1]-a[1]).slice(0,n)}
 function render(){
  document.getElementById('likes').innerHTML='<div class="title">Ən çox bəyənənlər</div>'+
-  top(likes).map(([n,v],i)=>`<div class="row">${av(n,pics[n])}<div class="info"><div class="nm">${esc(n)}</div><div class="sub">${v} bəyənmə</div></div><div class="rank">${i+1}</div></div>`).join('');
+  topN(likes).map(([n,v],i)=>`<div class="row">${av(n,pics[n])}<div class="info"><div class="nm">${esc(n)}</div><div class="sub">${v} bəyənmə</div></div><div class="rank">${i+1}</div></div>`).join('');
  document.getElementById('gifts').innerHTML='<div class="title">Hədiyyə siyahısı</div>'+
-  top(gifts).map(([n,v],i)=>`<div class="row">${av(n,pics[n])}<div class="info"><div class="nm">${esc(n)}</div><div class="sub">${v} coin</div></div><div class="rank">${i+1}</div></div>`).join('');
+  topN(gifts).map(([n,v],i)=>`<div class="row">${av(n,pics[n])}<div class="info"><div class="nm">${esc(n)}</div><div class="sub">${v} coin</div></div><div class="rank">${i+1}</div></div>`).join('');
 }
 let t;
 const overlay=window.overlay={
